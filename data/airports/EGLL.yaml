@@ -1,0 +1,471 @@
+# London Heathrow Airport (EGLL) Configuration
+# Data sourced from official aviation databases and charts
+# Last updated: 2025-12-26
+
+airport:
+  icao: EGLL
+  iata: LHR
+  name: London Heathrow Airport
+  city: London
+  country: United Kingdom
+
+  # Geographic location
+  latitude: 51.4706      # N51°28.24'
+  longitude: -0.4619     # W00°27.71'
+  elevation_ft: 83       # Field elevation in feet
+
+  # Timezone
+  timezone: Europe/London
+
+# Runway configurations
+# Heathrow operates two parallel east-west runways
+runways:
+  - designation: 09L
+    length_ft: 12799
+    width_ft: 164
+    heading: 92          # Magnetic heading
+    surface_type: ASPHALT
+
+    # Threshold coordinates
+    latitude: 51.4706
+    longitude: -0.4894
+    elevation_ft: 80
+
+    # ILS information
+    has_ils: true
+    ils_identifier: I-AA
+    ils_frequency: 110.30
+    ils_category: CAT-III
+    precision_approach: true
+
+    notes: "Primary landing runway for easterly operations. CAT II/III capable."
+
+  - designation: 27R
+    length_ft: 12799
+    width_ft: 164
+    heading: 272         # Magnetic heading
+    surface_type: ASPHALT
+
+    # Threshold coordinates
+    latitude: 51.4700
+    longitude: -0.4344
+    elevation_ft: 79
+
+    # ILS information
+    has_ils: true
+    ils_identifier: I-RR
+    ils_frequency: 110.30
+    ils_category: CAT-III
+    precision_approach: true
+
+    notes: "Primary landing runway for westerly operations. CAT II/III capable. Reciprocal of 09L."
+
+  - designation: 09R
+    length_ft: 12008
+    width_ft: 164
+    heading: 92          # Magnetic heading
+    surface_type: ASPHALT
+
+    # Threshold coordinates
+    latitude: 51.4578
+    longitude: -0.4850
+    elevation_ft: 77
+
+    # ILS information
+    has_ils: true
+    ils_identifier: I-BB
+    ils_frequency: 109.50
+    ils_category: CAT-III
+    precision_approach: true
+
+    notes: "Primary departure runway for easterly operations. Can be used for landings. CAT II/III capable."
+
+  - designation: 27L
+    length_ft: 12008
+    width_ft: 164
+    heading: 272         # Magnetic heading
+    surface_type: ASPHALT
+
+    # Threshold coordinates
+    latitude: 51.4584
+    longitude: -0.4400
+    elevation_ft: 78
+
+    # ILS information
+    has_ils: true
+    ils_identifier: I-LL
+    ils_frequency: 109.50
+    ils_category: CAT-III
+    precision_approach: true
+
+    notes: "Primary departure runway for westerly operations. Can be used for landings. CAT II/III capable. Reciprocal of 09R."
+
+# Common taxiway routes
+taxiways:
+  # Main perimeter taxiways
+  - name: A
+    type: MAIN
+    connects_from: Runways
+    connects_to: Terminals
+    route_description: "North perimeter taxiway (ringway). Connects both runways to northern terminals (T2, T3, T5)."
+    has_centerline_lights: true
+    has_edge_lights: true
+    has_stop_bars: true
+    width_ft: 75
+    notes: "Primary northern taxiway route with selective A-SMGCS."
+
+  - name: B
+    type: MAIN
+    connects_from: Runways
+    connects_to: Terminals
+    route_description: "South perimeter taxiway (ringway). Connects both runways to southern terminal (T4)."
+    has_centerline_lights: true
+    has_edge_lights: true
+    has_stop_bars: true
+    width_ft: 75
+    notes: "Primary southern taxiway route with selective A-SMGCS."
+
+  # Rapid exit taxiways for 27R
+  - name: A10E
+    type: RAPID_EXIT
+    connects_from: 27R
+    connects_to: A
+    route_description: "High-speed exit from 27R to taxiway A. Standard exit point for heavy aircraft (A380)."
+    has_centerline_lights: true
+    has_edge_lights: true
+    width_ft: 60
+    notes: "Preferred exit for large aircraft on 27R."
+
+  - name: A8
+    type: RAPID_EXIT
+    connects_from: 27R
+    connects_to: A
+    route_description: "High-speed exit from 27R to taxiway A."
+    has_centerline_lights: true
+    has_edge_lights: true
+    width_ft: 60
+
+  - name: A6
+    type: RAPID_EXIT
+    connects_from: 27R
+    connects_to: A
+    route_description: "High-speed exit from 27R to taxiway A."
+    has_centerline_lights: true
+    has_edge_lights: true
+    width_ft: 60
+
+  # Rapid exit taxiways for 09L
+  - name: A6
+    type: RAPID_EXIT
+    connects_from: 09L
+    connects_to: A
+    route_description: "Standard exit from 09L to taxiway A. Common exit point for arrivals."
+    has_centerline_lights: true
+    has_edge_lights: true
+    width_ft: 60
+    notes: "Standard exit point when landing 09L."
+
+  - name: A8
+    type: RAPID_EXIT
+    connects_from: 09L
+    connects_to: A
+    route_description: "High-speed exit from 09L to taxiway A."
+    has_centerline_lights: true
+    has_edge_lights: true
+    width_ft: 60
+
+  # Rapid exit taxiways for 27L
+  - name: B10
+    type: RAPID_EXIT
+    connects_from: 27L
+    connects_to: B
+    route_description: "High-speed exit from 27L to taxiway B."
+    has_centerline_lights: true
+    has_edge_lights: true
+    width_ft: 60
+
+  - name: B8
+    type: RAPID_EXIT
+    connects_from: 27L
+    connects_to: B
+    route_description: "High-speed exit from 27L to taxiway B."
+    has_centerline_lights: true
+    has_edge_lights: true
+    width_ft: 60
+
+  # Rapid exit taxiways for 09R
+  - name: B6
+    type: RAPID_EXIT
+    connects_from: 09R
+    connects_to: B
+    route_description: "High-speed exit from 09R to taxiway B."
+    has_centerline_lights: true
+    has_edge_lights: true
+    width_ft: 60
+
+  - name: B8
+    type: RAPID_EXIT
+    connects_from: 09R
+    connects_to: B
+    route_description: "High-speed exit from 09R to taxiway B."
+    has_centerline_lights: true
+    has_edge_lights: true
+    width_ft: 60
+
+  # Intermediate taxiways
+  - name: N8
+    type: MAIN
+    connects_from: Terminal 5
+    connects_to: 27R
+    route_description: "Connects Terminal 5 apron to runway 27R holding point."
+    has_centerline_lights: true
+    has_edge_lights: true
+    has_stop_bars: true
+    width_ft: 75
+    notes: "Common holding point N8 for 27R departures."
+
+  - name: N10
+    type: MAIN
+    connects_from: Terminal 2/3
+    connects_to: 27R
+    route_description: "Connects Terminal 2/3 apron to runway 27R holding point."
+    has_centerline_lights: true
+    has_edge_lights: true
+    has_stop_bars: true
+    width_ft: 75
+    notes: "Common holding point N10 for 27R departures."
+
+  - name: N11
+    type: MAIN
+    connects_from: Terminal 2/3
+    connects_to: 09L
+    route_description: "Connects Terminal 2/3 apron to runway 09L holding point."
+    has_centerline_lights: true
+    has_edge_lights: true
+    has_stop_bars: true
+    width_ft: 75
+    notes: "Common holding point N11 for 09L departures."
+
+# Radio frequencies
+frequencies:
+  # ATIS - Automatic Terminal Information Service
+  - type: ATIS
+    frequency: 128.075
+    callsign: Heathrow Information
+    designation: Arrival
+    notes: "Arrival ATIS - provides current runway, weather, and arrival information."
+
+  - type: ATIS
+    frequency: 121.850
+    callsign: Heathrow Information
+    designation: Departure
+    notes: "Departure ATIS - provides current runway, weather, and departure information."
+
+  # Clearance Delivery
+  - type: CLEARANCE
+    frequency: 121.975
+    callsign: Heathrow Delivery
+    designation: Pre-Taxi Clearance
+    notes: "Pre-taxi clearance and IFR clearance delivery."
+
+  # Ground Movement Control (GMC)
+  - type: GROUND
+    frequency: 121.905
+    callsign: Heathrow Ground
+    designation: GMC 1
+    coverage_area: "Terminal 5 area"
+    notes: "Ground Movement Control 1 - Terminal 5 and northern apron areas."
+
+  - type: GROUND
+    frequency: 121.705
+    callsign: Heathrow Ground
+    designation: GMC 2
+    coverage_area: "Terminal 2/3 area"
+    notes: "Ground Movement Control 2 - Terminal 2/3 and central apron areas."
+
+  - type: GROUND
+    frequency: 121.855
+    callsign: Heathrow Ground
+    designation: GMC 3
+    coverage_area: "Terminal 4 area"
+    notes: "Ground Movement Control 3 - Terminal 4 and southern apron areas."
+
+  # Tower
+  - type: TOWER
+    frequency: 118.500
+    callsign: Heathrow Tower
+    designation: TWR 1
+    notes: "Primary tower frequency for runway operations."
+
+  - type: TOWER
+    frequency: 118.700
+    callsign: Heathrow Tower
+    designation: TWR 2
+    notes: "Secondary tower frequency for runway operations."
+
+  - type: TOWER
+    frequency: 124.475
+    callsign: Heathrow Tower
+    designation: TWR 3
+    notes: "Additional tower frequency for runway operations."
+
+  # Approach (Director)
+  - type: APPROACH
+    frequency: 119.725
+    callsign: Heathrow Director
+    designation: DIR 1
+    coverage_area: "Primary approach"
+    notes: "Primary radar approach control frequency."
+
+  - type: APPROACH
+    frequency: 120.400
+    callsign: Heathrow Director
+    designation: DIR 2
+    coverage_area: "Secondary approach"
+    notes: "Secondary radar approach control frequency."
+
+  - type: APPROACH
+    frequency: 121.500
+    callsign: Heathrow Director
+    designation: DIR 3
+    coverage_area: "Additional approach"
+    notes: "Additional radar approach control frequency."
+
+  - type: APPROACH
+    frequency: 127.525
+    callsign: Heathrow Director
+    designation: DIR 4
+    coverage_area: "Additional approach"
+    notes: "Additional radar approach control frequency."
+
+  - type: APPROACH
+    frequency: 134.975
+    callsign: Heathrow Director
+    designation: DIR 5
+    coverage_area: "Additional approach"
+    notes: "Additional radar approach control frequency."
+
+# Standard procedures
+# Note: These are simplified examples. Real-world procedures are complex
+# and should be obtained from official charts (e.g., eAIP, NATS AIP)
+procedures:
+  # Standard Instrument Departures (SIDs) - Examples only
+  - type: SID
+    name: BOGNA1G
+    runway: 09L
+    description: "BOGNA departure via Bovingdon"
+    initial_waypoint: D083K
+    final_waypoint: BOGNA
+    transitions: "BNN, LAM"
+    notes: "Common departure routing to the northwest. Climb on runway heading to 1000ft, then right turn."
+
+  - type: SID
+    name: MAXIT1G
+    runway: 09L
+    description: "MAXIT departure via Mayfield"
+    initial_waypoint: D083K
+    final_waypoint: MAXIT
+    transitions: "OCK, WILLO"
+    notes: "Common departure routing to the south. Climb on runway heading to 1000ft, then left turn."
+
+  - type: SID
+    name: CPT4E
+    runway: 27R
+    description: "Compton departure"
+    initial_waypoint: CPT
+    final_waypoint: CPT
+    transitions: "BNN, LAM, OCK"
+    notes: "Common westerly departure. Climb on runway heading to 3000ft."
+
+  - type: SID
+    name: WOBUN3G
+    runway: 09R
+    description: "WOBUN departure"
+    initial_waypoint: D191J
+    final_waypoint: WOBUN
+    transitions: "BPK, DVR"
+    notes: "Common departure routing to the east. Climb on runway heading to 1000ft, then left turn."
+
+  - type: SID
+    name: UMLAT1G
+    runway: 09R
+    description: "UMLAT departure"
+    initial_waypoint: D191J
+    final_waypoint: UMLAT
+    transitions: "BIG, NORRY"
+    notes: "Common departure routing to the north. Climb on runway heading to 1000ft, then right turn."
+
+  - type: SID
+    name: BPK7G
+    runway: 27L
+    description: "Brookmans Park departure"
+    initial_waypoint: D273J
+    final_waypoint: BPK
+    transitions: "BUZAD, DAGGA"
+    notes: "Common departure routing to the northeast. Climb on runway heading to 3000ft."
+
+  # Standard Terminal Arrival Routes (STARs) - Examples only
+  - type: STAR
+    name: BIGGIN1E
+    runway: 27R
+    description: "BIGGIN arrival from the south"
+    initial_waypoint: BIG
+    final_waypoint: LAM
+    transitions: "NOVMA, TIMBA"
+    notes: "Standard arrival from southern airways. Expect vectors for ILS/visual approach."
+
+  - type: STAR
+    name: OCKHAM1E
+    runway: 27R
+    description: "OCKHAM arrival from the southwest"
+    initial_waypoint: OCK
+    final_waypoint: LAM
+    transitions: "BEDRA, SILVA"
+    notes: "Standard arrival from southwestern airways. Expect vectors for ILS/visual approach."
+
+  - type: STAR
+    name: LAMBOURNE1E
+    runway: 09L
+    description: "LAMBOURNE arrival from the east"
+    initial_waypoint: LAM
+    final_waypoint: BIG
+    transitions: "HARDY, JACKO"
+    notes: "Standard arrival from eastern airways. Expect vectors for ILS/visual approach."
+
+  - type: STAR
+    name: BOVINGDON1E
+    runway: 09L
+    description: "BOVINGDON arrival from the northwest"
+    initial_waypoint: BNN
+    final_waypoint: BIG
+    transitions: "LOREL, WELIN"
+    notes: "Standard arrival from northwestern airways. Expect vectors for ILS/visual approach."
+
+# Operational notes
+notes:
+  runway_operations: |
+    Heathrow typically operates in segregated mode:
+    - Westerly ops (prevailing): 27R for arrivals, 27L for departures
+    - Easterly ops: 09L for arrivals, 09R for departures
+
+    Runways alternate daily at 15:00 local time to distribute noise impact.
+    Mixed mode operations are rare and only used during special circumstances.
+
+  noise_abatement: |
+    Strict noise abatement procedures are in effect due to Cranford Agreement legacy.
+    Night operations (23:00-06:00) are highly restricted.
+
+  capacity: |
+    Maximum runway movements: 88 per hour (theoretical)
+    Practical capacity: ~45 arrivals + 45 departures per hour
+
+    Heathrow is one of Europe's busiest airports with limited expansion capacity.
+
+  weather_minima: |
+    CAT II/III operations certified on all runways.
+    Low visibility procedures (LVP) frequently implemented during winter months.
+
+  surface_movement: |
+    Advanced Surface Movement Guidance and Control System (A-SMGCS) operational.
+    Follow ATC instructions carefully due to complex taxiway layout and high traffic density.
+    Green centerline lighting and red stop bars with selective switching.

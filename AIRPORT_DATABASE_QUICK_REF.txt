@@ -1,0 +1,167 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║              AIRPORT DATABASE SYSTEM - QUICK REFERENCE                   ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ INSTALLATION                                                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+pip install -r requirements.txt        # Install dependencies
+python scripts/init_database.py        # Create database
+python scripts/example_usage.py        # Test queries
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ BASIC SETUP                                                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+from database.models import create_database, get_session
+from database.airport_data import AirportDataManager
+
+engine = create_database("data/airports.db")
+session = get_session(engine)
+manager = AirportDataManager(session)
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ COMMON QUERIES                                                         ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Get airport
+airport = manager.get_airport_by_icao("EGLL")
+airport = manager.get_airport_by_iata("LHR")
+coords = manager.get_airport_coordinates("EGLL")  # (lat, lon, elev)
+
+# Get runways
+runways = manager.get_runways("EGLL")
+runway = manager.get_runway_by_designation("EGLL", "27R")
+reciprocal = manager.get_reciprocal_runway("EGLL", "09L")
+ils_runways = manager.get_ils_runways("EGLL")
+active = manager.get_active_runways("EGLL", wind_direction=270)
+
+# Get frequencies
+tower = manager.get_tower_frequency("EGLL")
+ground = manager.get_ground_frequency("EGLL")
+atis = manager.get_atis_frequency("EGLL")
+all_freqs = manager.get_all_frequencies_dict("EGLL")
+approach = manager.get_frequency_by_type("EGLL", "APPROACH")
+
+# Get taxiways
+taxiways = manager.get_taxiways("EGLL")
+taxiway = manager.get_taxiway_by_name("EGLL", "A")
+routes = manager.get_taxiway_routes("EGLL", "27R", "Terminal 5")
+
+# Get procedures
+sids = manager.get_sids("EGLL", runway="27R")
+stars = manager.get_stars("EGLL")
+procedures = manager.get_procedures("EGLL")
+
+# Get complete data
+data = manager.get_airport_complete_data("EGLL")
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ FILE STRUCTURE                                                         ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+src/database/
+  ├── models.py              # Database schema (5 tables)
+  └── airport_data.py        # Query functions (30+ methods)
+
+data/airports/
+  ├── EGLL.yaml              # London Heathrow data
+  └── [add more].yaml        # Additional airports
+
+scripts/
+  ├── init_database.py       # Initialize database
+  ├── test_database_structure.py  # Validate system
+  └── example_usage.py       # Usage examples
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ DATABASE TABLES                                                        ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+airports     - ICAO, IATA, name, coordinates, elevation
+runways      - Designation, dimensions, heading, ILS data
+taxiways     - Name, type, connections, lighting
+frequencies  - Type, frequency, callsign, designation
+procedures   - Type (SID/STAR), name, runway, waypoints
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ EGLL DATA SUMMARY                                                      ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Runways (4):
+  09L: 12,799ft, ILS I-AA 110.30 MHz
+  27R: 12,799ft, ILS I-RR 110.30 MHz
+  09R: 12,008ft, ILS I-BB 109.50 MHz
+  27L: 12,008ft, ILS I-LL 109.50 MHz
+
+Frequencies (14):
+  Tower:     118.500, 118.700, 124.475
+  Ground:    121.905 (GMC1), 121.705 (GMC2), 121.855 (GMC3)
+  ATIS:      128.075 (Arr), 121.850 (Dep)
+  Approach:  119.725, 120.400, 121.500, 127.525, 134.975
+  Clearance: 121.975
+
+Taxiways: 14 (A, B, rapid exits, holding points)
+Procedures: 10 (6 SIDs, 4 STARs)
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ADDING NEW AIRPORTS                                                    ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+1. Create data/airports/KJFK.yaml (use EGLL.yaml as template)
+2. Run: python scripts/init_database.py --force
+3. Test: manager.get_airport_by_icao("KJFK")
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ EXAMPLE: ATC CLEARANCE GENERATION                                     ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+def generate_approach_clearance(icao, runway_designation):
+    airport = manager.get_airport_by_icao(icao)
+    runway = manager.get_runway_by_designation(icao, runway_designation)
+
+    clearance = f"{airport.name} Approach, "
+    clearance += f"cleared ILS Runway {runway.designation}, "
+    clearance += f"frequency {runway.ils_frequency}"
+    
+    return clearance
+
+# Output: "London Heathrow Airport Approach, cleared ILS Runway 27R, 
+#          frequency 110.3"
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ DOCUMENTATION FILES                                                    ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+QUICKSTART_DATABASE.md      - Quick start guide
+docs/DATABASE.md            - Comprehensive documentation
+docs/DATABASE_SCHEMA.txt    - Visual schema diagram
+data/airports/README.md     - Airport data guide
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ TROUBLESHOOTING                                                        ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Problem: ModuleNotFoundError: sqlalchemy
+Fix:     pip install -r requirements.txt
+
+Problem: Database not found
+Fix:     python scripts/init_database.py
+
+Problem: Query returns None
+Fix:     Check ICAO is uppercase, database initialized
+
+Problem: YAML syntax error
+Fix:     Use yamllint, check indentation
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ DATA SOURCES                                                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Official: NATS AIP, FAA Charts, Eurocontrol AIP
+Public:   OurAirports, SkyVector, AirNav
+Sim:      Navigraph, X-Plane data, MSFS data
+
+⚠ For flight simulation use only - verify with official sources
+
+╚══════════════════════════════════════════════════════════════════════════╝

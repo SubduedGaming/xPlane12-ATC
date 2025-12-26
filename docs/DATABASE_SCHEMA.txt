@@ -1,0 +1,265 @@
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    AIRPORT DATABASE SCHEMA DIAGRAM                      │
+│                         X-Plane 12 ATC System                           │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                             AIRPORTS TABLE                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│ PK  id                INTEGER                                           │
+│     icao              VARCHAR(4)    UNIQUE, INDEXED                     │
+│     iata              VARCHAR(3)    UNIQUE                              │
+│     name              VARCHAR(255)                                      │
+│     latitude          FLOAT                                             │
+│     longitude         FLOAT                                             │
+│     elevation_ft      INTEGER                                           │
+│     city              VARCHAR(100)                                      │
+│     country           VARCHAR(100)                                      │
+│     timezone          VARCHAR(50)                                       │
+│     created_at        DATETIME                                          │
+│     updated_at        DATETIME                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+           │                  │                  │                  │
+           │                  │                  │                  │
+           ▼                  ▼                  ▼                  ▼
+   ┌───────────┐      ┌───────────┐      ┌───────────┐      ┌───────────┐
+   │  RUNWAYS  │      │ TAXIWAYS  │      │FREQUENCIES│      │PROCEDURES │
+   └───────────┘      └───────────┘      └───────────┘      └───────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                             RUNWAYS TABLE                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│ PK  id                INTEGER                                           │
+│ FK  airport_id        INTEGER      → airports.id                        │
+│     designation       VARCHAR(3)    e.g., "09L", "27R"                  │
+│     length_ft         INTEGER                                           │
+│     width_ft          INTEGER                                           │
+│     heading           INTEGER       Magnetic heading (0-359°)           │
+│     latitude          FLOAT         Threshold position                  │
+│     longitude         FLOAT                                             │
+│     elevation_ft      INTEGER       Threshold elevation                 │
+│     surface_type      VARCHAR(50)   ASPHALT, CONCRETE, etc.             │
+│     has_ils           BOOLEAN                                           │
+│     ils_identifier    VARCHAR(4)    e.g., "I-RR", "I-AA"                │
+│     ils_frequency     FLOAT         MHz                                 │
+│     ils_category      VARCHAR(10)   CAT-I, CAT-II, CAT-III              │
+│     precision_approach BOOLEAN                                          │
+│     notes             TEXT                                              │
+│     created_at        DATETIME                                          │
+│     updated_at        DATETIME                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                            TAXIWAYS TABLE                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│ PK  id                INTEGER                                           │
+│ FK  airport_id        INTEGER      → airports.id                        │
+│     name              VARCHAR(10)   e.g., "A", "B", "A6"                │
+│     type              VARCHAR(50)   MAIN, RAPID_EXIT, APRON             │
+│     connects_from     VARCHAR(100)  Origin point                        │
+│     connects_to       VARCHAR(100)  Destination point                   │
+│     route_description TEXT                                              │
+│     has_centerline_lights BOOLEAN                                       │
+│     has_edge_lights   BOOLEAN                                           │
+│     has_stop_bars     BOOLEAN                                           │
+│     width_ft          INTEGER                                           │
+│     notes             TEXT                                              │
+│     created_at        DATETIME                                          │
+│     updated_at        DATETIME                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           FREQUENCIES TABLE                             │
+├─────────────────────────────────────────────────────────────────────────┤
+│ PK  id                INTEGER                                           │
+│ FK  airport_id        INTEGER      → airports.id                        │
+│     type              VARCHAR(50)   TOWER, GROUND, ATIS, APPROACH, etc. │
+│                                     INDEXED                             │
+│     frequency         FLOAT         MHz (e.g., 118.500, 121.905)        │
+│     callsign          VARCHAR(100)  Radio callsign                      │
+│     designation       VARCHAR(50)   GMC 1, GMC 2, DIR 1, etc.           │
+│     coverage_area     VARCHAR(100)  For approach/departure frequencies  │
+│     notes             TEXT                                              │
+│     created_at        DATETIME                                          │
+│     updated_at        DATETIME                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           PROCEDURES TABLE                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│ PK  id                INTEGER                                           │
+│ FK  airport_id        INTEGER      → airports.id                        │
+│     type              VARCHAR(20)   SID, STAR, APPROACH                 │
+│     name              VARCHAR(50)   e.g., "BOGNA1G", "CPT4E"            │
+│     runway            VARCHAR(10)   Associated runway or "ALL"          │
+│     description       TEXT                                              │
+│     initial_waypoint  VARCHAR(10)                                       │
+│     final_waypoint    VARCHAR(10)                                       │
+│     transitions       TEXT          JSON or comma-separated             │
+│     notes             TEXT                                              │
+│     created_at        DATETIME                                          │
+│     updated_at        DATETIME                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                          RELATIONSHIP TYPES                             │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  Airport ──┬── One-to-Many ──> Runways                                 │
+│            │                                                            │
+│            ├── One-to-Many ──> Taxiways                                │
+│            │                                                            │
+│            ├── One-to-Many ──> Frequencies                             │
+│            │                                                            │
+│            └── One-to-Many ──> Procedures                              │
+│                                                                         │
+│  Cascade Delete: When an airport is deleted, all related records       │
+│                  (runways, taxiways, frequencies, procedures) are       │
+│                  automatically deleted.                                 │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                          SAMPLE DATA FLOW                               │
+└─────────────────────────────────────────────────────────────────────────┘
+
+1. YAML Configuration File (EGLL.yaml)
+   ↓
+   [Parser reads YAML structure]
+   ↓
+2. Python Data Structures (dicts, lists)
+   ↓
+   [ORM creates objects]
+   ↓
+3. SQLAlchemy Models (Airport, Runway, etc.)
+   ↓
+   [Session commits to database]
+   ↓
+4. SQLite Database (airports.db)
+   ↓
+   [Queries via AirportDataManager]
+   ↓
+5. Application (ATC System, AI, etc.)
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         EXAMPLE: EGLL DATA                              │
+└─────────────────────────────────────────────────────────────────────────┘
+
+AIRPORT: EGLL (London Heathrow)
+├── Basic Info
+│   ├── Name: London Heathrow Airport
+│   ├── Location: 51.4706°N, -0.4619°W
+│   ├── Elevation: 83 ft
+│   └── Timezone: Europe/London
+│
+├── RUNWAYS (4)
+│   ├── 09L: 12,799 ft, ILS I-AA 110.30 MHz (CAT-III)
+│   ├── 27R: 12,799 ft, ILS I-RR 110.30 MHz (CAT-III)
+│   ├── 09R: 12,008 ft, ILS I-BB 109.50 MHz (CAT-III)
+│   └── 27L: 12,008 ft, ILS I-LL 109.50 MHz (CAT-III)
+│
+├── TAXIWAYS (14)
+│   ├── Main: A (north perimeter), B (south perimeter)
+│   ├── Rapid Exits: A6, A8, A10E, B6, B8, B10
+│   └── Holding Points: N8, N10, N11
+│
+├── FREQUENCIES (14)
+│   ├── Tower: 118.500, 118.700, 124.475 MHz
+│   ├── Ground: 121.905, 121.705, 121.855 MHz
+│   ├── ATIS: 128.075, 121.850 MHz
+│   ├── Approach: 119.725, 120.400, 121.500, 127.525, 134.975 MHz
+│   └── Clearance: 121.975 MHz
+│
+└── PROCEDURES (10)
+    ├── SIDs (6): BOGNA1G, MAXIT1G, CPT4E, WOBUN3G, UMLAT1G, BPK7G
+    └── STARs (4): BIGGIN1E, OCKHAM1E, LAMBOURNE1E, BOVINGDON1E
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        QUERY PERFORMANCE                                │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Indexes:
+  - airports.icao (unique, primary lookup)
+  - airports.iata (unique)
+  - runways.airport_id (foreign key)
+  - taxiways.airport_id (foreign key)
+  - frequencies.airport_id (foreign key)
+  - frequencies.type (for filtering by type)
+  - procedures.airport_id (foreign key)
+
+Typical Query Times (SQLite, 100 airports):
+  - Get airport by ICAO: <1ms
+  - Get all runways for airport: <1ms
+  - Get all frequencies: <1ms
+  - Get complete airport data: <5ms
+  - Search airports by name: <10ms
+
+Database Size:
+  - 1 airport (EGLL): ~5 KB
+  - 100 airports: ~500 KB
+  - 1000 airports: ~5 MB
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                      DATABASE FILE LOCATION                             │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Production:
+  data/airports.db
+
+Test/Development:
+  tests/test_airports.db
+
+Connection String:
+  sqlite:///data/airports.db
+
+Backup Strategy:
+  - Copy data/airports.db regularly
+  - Keep YAML source files (authoritative)
+  - Re-generate database from YAML if needed
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                          EXTENSIONS                                     │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Future Enhancements:
+  1. Parking/Gate positions (lat/lon for each stand)
+  2. Obstacle data (terrain, buildings)
+  3. Weather minimums (visibility, ceiling)
+  4. Airport operational hours
+  5. Fuel availability
+  6. Ground service providers
+  7. Noise abatement procedures
+  8. Historical traffic data
+  9. Custom ATC phraseology
+  10. Waypoint/Fix coordinates
+
+Additional Tables:
+  - parking_positions
+  - obstacles
+  - weather_minimums
+  - operational_restrictions
+  - waypoints
+  - navaids
+  - airspace_boundaries
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                      TECHNOLOGY STACK                                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Database:     SQLite 3.x
+ORM:          SQLAlchemy 2.0+
+Data Format:  YAML 1.2
+Language:     Python 3.8+
+Platform:     Cross-platform (Windows, macOS, Linux)
+
+Dependencies:
+  - sqlalchemy>=2.0.0
+  - pyyaml>=6.0.1
+
+Optional:
+  - alembic (for migrations)
+  - sqlite-web (database browser)
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                   END OF DATABASE SCHEMA                                │
+└─────────────────────────────────────────────────────────────────────────┘

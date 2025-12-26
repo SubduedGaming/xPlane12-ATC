@@ -1,0 +1,77 @@
+# XPlane ATC AI - Configuration File
+
+app:
+  name: "XPlane ATC AI"
+  version: "0.1.0-MVP"
+  debug: true
+
+# Voice Settings
+voice:
+  # Push-to-talk key (set in X-Plane interface)
+  push_to_talk_key: "V"
+
+  # Microphone input device (null = default)
+  input_device: null
+
+  # Whisper model size: tiny, base, small, medium, large
+  # Recommended: base (good quality/speed balance) or small (better quality)
+  stt_model: "base"
+
+  # Text-to-speech engine
+  tts_engine: "pyttsx3"  # Simple and fast for MVP
+  tts_rate: 150          # Words per minute
+  tts_volume: 0.9        # 0.0 to 1.0
+
+# AI/LLM Settings
+ai:
+  # Provider: ollama (local), openai, anthropic
+  provider: "ollama"
+
+  # Model selection per provider
+  models:
+    ollama: "llama3.1:8b-instruct-q4_K_M"
+    openai: "gpt-4o-mini"
+    anthropic: "claude-3-5-sonnet-20241022"
+
+  # Generation parameters
+  temperature: 0.7       # 0.0 = deterministic, 1.0 = creative
+  max_tokens: 200        # Max response length
+  timeout: 30            # API timeout in seconds
+
+# X-Plane Connection
+xplane:
+  update_interval: 0.1   # seconds (10Hz update rate)
+  plugin_path: "/home/george/.steam/steam/steamapps/common/X-Plane 12/Resources/plugins/PythonPlugins"
+
+# Airport Database
+database:
+  path: "src/database/airports.db"
+
+# Supported Airports (MVP)
+airports:
+  primary: "EGLL"  # London Heathrow
+  supported:
+    - "EGLL"  # London Heathrow
+    - "KJFK"  # New York JFK (future)
+    - "KLAX"  # Los Angeles (future)
+    - "LFPG"  # Paris CDG (future)
+
+# ATC Communication Settings
+atc:
+  # Automatically respond to common phrases
+  auto_acknowledge: true
+
+  # Require proper phraseology
+  strict_phraseology: false  # Set true for realism, false for beginner-friendly
+
+  # Aircraft callsign (can be auto-detected from X-Plane)
+  default_callsign: "N12345"
+
+  # Response delay (simulate radio delay)
+  response_delay: 0.5  # seconds
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/xplane_atc.log"
+  console: true

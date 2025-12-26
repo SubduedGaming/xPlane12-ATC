@@ -1,0 +1,30 @@
+# Core X-Plane Integration
+xppython3>=4.0.0
+
+# Voice Recognition & Audio
+openai-whisper>=20231117
+pyaudio>=0.2.13
+pyttsx3>=2.90
+SpeechRecognition>=3.10.0
+
+# LLM Integration
+openai>=1.6.0
+anthropic>=0.8.0
+ollama>=0.1.0
+
+# Data & Configuration
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# Database
+sqlalchemy>=2.0.0
+
+# Utilities
+numpy>=1.24.0
+keyboard>=0.13.5
+
+# Development & Testing
+pytest>=7.4.0
+black>=23.12.0
+pylint>=3.0.0
